@@ -1,0 +1,17 @@
+all:
+  children:
+    servers:
+      children:
+        serweryweb:
+          hosts:
+            docker.konrad.lan:
+              ansible_host: 192.168.56.101
+              ansible_connection: ssh
+              ansible_ssh_user: kursant
+    local:
+      children:
+        moj_pc:
+          hosts:
+            ansiblesrv:
+              ansible_host: localhost
+              ansible_connection: local
